@@ -145,6 +145,36 @@ button{font:inherit;color:var(--text);background:var(--surface);border:1px solid
 .lrow .md{font-size:20px;text-align:center}.lrow .nm{font-weight:600;font-size:13px}.lrow .nm small{display:block;font-weight:400;color:var(--muted);font-size:11.5px}.lrow .am{font-weight:700;text-align:right}
 .lrow .lb{grid-column:2/-1;height:4px;border-radius:4px;background:var(--chip);overflow:hidden}.lrow .lb div{height:100%;background:linear-gradient(90deg,var(--s2),#f2b01e);transition:width 1s ease}
 .three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.fhero{background:linear-gradient(125deg,color-mix(in srgb,#5b3fd6 16%,var(--surface)),color-mix(in srgb,#00b894 12%,var(--surface)) 70%);display:grid;grid-template-columns:minmax(260px,1fr) 2fr;gap:18px;align-items:center}
+@media (max-width:980px){.fhero{grid-template-columns:1fr}}
+.fctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.fs{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:8px 10px}
+.fs label{display:flex;justify-content:space-between;gap:6px;font-size:12px;color:var(--muted)}.fs label b{color:var(--text);font-size:14px;font-variant-numeric:tabular-nums}
+.fs input[type=range]{width:100%;accent-color:#5b3fd6;margin:6px 0 0}
+.fs small{display:block;font-size:10.5px;color:var(--muted);margin-top:2px}
+.fs.tg{display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer}
+.miles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media (max-width:860px){.miles{grid-template-columns:1fr}}
+.mile{position:relative;overflow:hidden;border-radius:18px;padding:16px 18px;color:#fff;box-shadow:var(--shadow);animation:rise .5s ease both}
+.mile::after{content:'';position:absolute;right:-40px;top:-40px;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.12)}
+.mile .yr{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;opacity:.85}
+.mile .big{font-size:30px;font-weight:800;margin:4px 0 2px;font-variant-numeric:tabular-nums}
+.mile .lbl{font-size:12.5px;opacity:.85}
+.mile .rows{display:grid;grid-template-columns:1fr auto;gap:3px 10px;margin-top:10px;font-size:13px}
+.mile .rows b{font-variant-numeric:tabular-nums;text-align:right}
+.mile .em{position:absolute;right:16px;top:12px;font-size:30px;animation:lfloat2 3s ease-in-out infinite}
+@keyframes lfloat2{50%{transform:translateY(-5px) rotate(6deg)}}
+.mile .badge{display:inline-block;margin-top:10px;font-size:12px;font-weight:700;background:rgba(255,255,255,.2);border-radius:999px;padding:3px 10px}
+.flegend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--muted);margin-top:6px}.flegend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.ftab{width:100%;border-collapse:collapse;font-size:13px}.ftab th,.ftab td{padding:6px 8px;border-bottom:1px solid var(--grid);text-align:right;white-space:nowrap}.ftab th:first-child,.ftab td:first-child{text-align:left}
+.ftab th{font-size:11.5px;color:var(--muted);font-weight:600;position:sticky;top:0;background:var(--surface)}
+.ftab tr.ms td{background:color-mix(in srgb,#5b3fd6 9%,var(--surface));font-weight:700}
+.ftab tr.ms td:first-child::before{content:'⭐ '}
+.ftab td.neg{color:var(--bad)}.ftab td.pos{color:var(--good)}
+.ftab tr{animation:rise .4s ease both}
+.tablewrap{overflow-x:auto}
+#fChart svg text,#fNw svg text{font-size:11px;fill:var(--muted)}
+.fdot{transition:r .15s}.fcol:hover~.fdot{r:5}
 .tpop{position:fixed;z-index:20;width:340px;max-width:calc(100vw - 24px);pointer-events:none;border-radius:16px;background:var(--surface);border:1px solid color-mix(in srgb,var(--tc,#5b3fd6) 40%,var(--border));box-shadow:0 18px 50px -12px color-mix(in srgb,var(--tc,#5b3fd6) 45%,rgba(0,0,0,.35)),0 2px 6px rgba(0,0,0,.08);overflow:hidden;opacity:0;visibility:hidden;transform:translate(var(--ox,0),var(--oy,8px)) scale(.86);filter:blur(4px);transition:opacity .18s ease,transform .32s cubic-bezier(.2,1.35,.4,1),filter .2s ease,visibility 0s .2s}
 .tpop.on{opacity:1;visibility:visible;transform:none;filter:none;transition:opacity .2s ease,transform .42s cubic-bezier(.2,1.35,.4,1),filter .25s ease,visibility 0s}
 .tpop .ph{display:flex;gap:10px;align-items:center;padding:12px 14px;background:linear-gradient(120deg,color-mix(in srgb,var(--tc) 26%,var(--surface)),color-mix(in srgb,var(--tc) 8%,var(--surface)))}
@@ -390,6 +420,7 @@ button.on{background:var(--text);color:var(--surface);border-color:var(--text)}
     <div class="tabs" role="tablist">
       <button role="tab" data-tab="overview" aria-selected="true">📊 Overview</button>
       <button role="tab" data-tab="spending" aria-selected="false">🛍️ Spending</button>
+      <button role="tab" data-tab="future" aria-selected="false">🔭 Future</button>
       <button role="tab" data-tab="loans" aria-selected="false">🏦 Loans</button>
       <button role="tab" data-tab="os" aria-selected="false">📒 Loans O/S</button>
       <button role="tab" data-tab="plan" aria-selected="false">🎯 Budget plan</button>
@@ -481,6 +512,24 @@ button.on{background:var(--text);color:var(--surface);border-color:var(--text)}
         <div class="habits" id="habits"></div>
       </div>
     </div>
+  </section>
+
+  <!-- Future -->
+  <section data-panel="future" class="grid hide">
+    <div class="card fhero">
+      <div class="fh-t"><h2><span class="e">🔭</span>Where you'll stand in 10, 15 and 20 years</h2>
+        <div class="sub">Income grows at the rate you set (15% a year to start). Living costs start from your current trend and grow each year. Loan EMIs stop as each loan ends. Move the sliders and everything updates.</div></div>
+      <div class="fctl" id="fCtl"></div>
+    </div>
+    <div class="card ticker fticker" aria-live="polite"><span class="bulb">🔮</span><div class="tk" id="fTick"></div><div class="dots" id="fDots"></div></div>
+    <div class="miles" id="fMiles"></div>
+    <div class="grid two">
+      <div class="card"><h2><span class="e">📊</span>Income vs expenses, year by year</h2><div class="sub" id="fChartSub"></div><div id="fChart"></div>
+        <div class="flegend"><span><i style="background:#14a37f"></i>Income</span><span><i style="background:#f47230"></i>Living costs</span><span><i style="background:#e0407b"></i>Family EMIs</span><span><i style="background:#5b3fd6"></i>Loan EMIs</span></div></div>
+      <div class="card"><h2><span class="e">🏔️</span>Your net worth path</h2><div class="sub" id="fNwSub"></div><div id="fNw"></div></div>
+    </div>
+    <div class="card"><h2><span class="e">🗓️</span>Year by year</h2><div class="sub" id="fTabSub"></div><div class="tablewrap"><table class="ftab" id="fTab"></table></div></div>
+    <details class="notes"><summary>📝 How this is worked out</summary><ul id="fNotes"></ul></details>
   </section>
 
   <!-- Loans -->
@@ -882,6 +931,125 @@ function renderCatMonthly(){
   $('#inside').innerHTML=`<div class="leader">${sr.slice(0,5).map(([nm,v],i)=>`<div class="lrow" style="animation-delay:${i*40}ms;grid-template-columns:1fr auto"><span class="nm">${esc(nm)}<small>${Math.round(v/tot*100)}%${ms.length>1?` · ${short(v/ms.length)} a month`:''}</small></span><span class="am">${inr(v)}</span><div class="lb" style="grid-column:1/-1"><div data-w="${(v/mx*100).toFixed(1)}" style="width:0;background:${BCOL[c]||'var(--s2)'}"></div></div></div>`).join('')}</div>${sr.length>5?`<div class="sub" style="margin-top:6px">+${sr.length-5} more. Click a bar to see them.</div>`:''}`;
   $('#inside').querySelectorAll('.lb>div').forEach(d=>requestAnimationFrame(()=>requestAnimationFrame(()=>d.style.width=d.dataset.w+'%'))); }
 
+// ---------- Future (long-term outlook) ----------
+let FYB=null; let fTickT=null;
+const FDEF={ig:15,eg:7,ret:8,home:15,pers:3,real:false};
+const fyLab=y=>`FY ${String(y%100).padStart(2,'0')}-${String((y+1)%100).padStart(2,'0')}`;
+const cr=v=>{ if(MASK) return '₹ ••'; const a=Math.abs(v), sg=v<0?'−':''; return a>=1e7? sg+'₹'+(a/1e7).toFixed(a>=1e8?1:2)+' Cr' : a>=1e5? sg+'₹'+(a/1e5).toFixed(1)+'L' : sg+'₹'+Math.round(a/1e3)+'k'; };
+function loanRate(r){ const m=/([\d.]+)\s*%/.exec(String(r.rate||'')); return m? +m[1]/1200 : 0.2/12; }
+function futureModel(){
+  const F=Object.assign({},FDEF,PS.data.fut||{}); const B=FYB; if(!B) return null;
+  const fy0=+FY0.slice(0,4); const pjN=PROJ.length;
+  const pick=(R,b)=>R.find(r=>r.b===b);
+  // base income: recurring income (salary + professional) for this FY, actual + projected
+  const recI=B.I.filter(r=>r.b==='Salary'||r.b==='Professional income'); const inc0=recI.reduce((a,r)=>a+r.pytd,0);
+  const otherI=B.TI.pytd-inc0;
+  // living costs: everything except loan EMIs and family, at the trend level of the last projected month
+  const livR=B.E.filter(r=>r.b!=='Loan EMIs'&&r.b!=='Family');
+  const livMonth = pjN? livR.reduce((a,r)=>a+r.pj[pjN-1].v,0) : livR.reduce((a,r)=>a+r.vals[r.vals.length-1],0);
+  const livFy0=livR.reduce((a,r)=>a+r.pytd,0);
+  // existing loans: amortise from now; skip the employer loan (it comes off salary)
+  const LS=(DATA.loans_os||[]).filter(r=>r.emi&&r.left&&r.os&&!/employer/i.test(r.type||''));
+  const rev=(DATA.loans_os||[]).filter(r=>r.os&&!r.emi); const revTot=rev.reduce((a,r)=>a+r.os,0);
+  const small=(DATA.loans_os||[]).filter(r=>r.emi&&!r.left&&!r.os&&!/family/i.test(r.acct)); // e.g. small app loans with no balance known
+  const mNow=PROJ.length? 12-pjN : 0; // months of this FY already in the actuals
+  const loanYear=y=>{ // EMIs paid in year y (1 = next FY), and balance left at its end
+    let pay=0,bal=0; LS.forEach(r=>{ const i=loanRate(r); const k0=pjN+12*(y-1), k1=pjN+12*y; // months from now
+      const paidIn=Math.max(0,Math.min(r.left,k1)-Math.min(r.left,k0)); pay+=paidIn*r.emi;
+      const k=Math.min(r.left,k1); const b=k>=r.left?0:Math.max(0,r.os*Math.pow(1+i,k)-r.emi*(Math.pow(1+i,k)-1)/i); bal+=b; });
+    if(y===1){ pay+=revTot; } small.forEach(r=>{ if(y===1) pay+=r.emi*12; });
+    return {pay,bal}; };
+  const startDebt = LS.reduce((a,r)=>{ const i=loanRate(r), k=Math.min(r.left,pjN); return a+Math.max(0,r.os*Math.pow(1+i,k)-r.emi*(Math.pow(1+i,k)-1)/i); },0)+revTot;
+  const fam=(DATA.loans_os||[]).filter(r=>/family/i.test(r.acct)); const homeE=(fam.find(r=>/home/i.test(r.acct))||{}).emi||35000, persE=(fam.find(r=>/personal/i.test(r.acct))||{}).emi||10000;
+  const Y=[]; let corp=0; const ig=F.ig/100, eg=F.eg/100, ret=F.ret/100, borrow=0.18;
+  Y.push({n:0,fy:fy0,inc:B.TI.pytd,liv:livFy0,fam:(pick(B.E,'Family')||{pytd:0}).pytd,loan:(pick(B.E,'Loan EMIs')||{pytd:0}).pytd,exp:B.TE.pytd,sur:B.TI.pytd-B.TE.pytd,corp:0,debt:startDebt,nw:-startDebt,base:true});
+  for(let n=1;n<=20;n++){
+    const inc=inc0*Math.pow(1+ig,n); const liv=livMonth*12*Math.pow(1+eg,n-1);
+    const famY=(n<=F.home?homeE*12:0)+(n<=F.pers?persE*12:0); const L=loanYear(n);
+    const exp=liv+famY+L.pay; const sur=inc-exp;
+    corp = corp*(1+(corp>=0?ret:borrow)) + sur;
+    Y.push({n,fy:fy0+n,inc,liv,fam:famY,loan:L.pay,exp,sur,corp,debt:L.bal,nw:corp-L.bal}); }
+  const defl=n=>F.real? Math.pow(1.06,n):1; Y.forEach(y=>{ const d=defl(y.n); ['inc','liv','fam','loan','exp','sur','corp','debt','nw'].forEach(k=>y[k+'R']=y[k]/d); });
+  return {F,Y,inc0,otherI,livMonth,startDebt,LS,revTot,homeE,persE,fy0}; }
+
+function renderFuture(){ const M=futureModel(); if(!M) return; const {F,Y}=M; const R=k=>F.real?k+'R':k;
+  // controls
+  if(!$('#fCtl').dataset.built){ const S=(id,lab,min,max,step,note,suf='%')=>`<div class="fs"><label for="${id}">${lab}<b id="${id}V"></b></label><input type="range" id="${id}" min="${min}" max="${max}" step="${step}"><small>${note}</small></div>`;
+    $('#fCtl').innerHTML=S('fIg','📈 Income growth',0,25,0.5,'A year, compounded (CAGR)')+S('fEg','🛒 Living-cost growth',0,20,0.5,'A year, from your current trend')+S('fRet','💹 Return on savings',0,15,0.5,'What your savings earn a year')
+      +S('fHome','🏡 Family home-loan EMI',0,25,1,'Years it still runs','')+S('fPers','🤝 Family personal-loan EMI',0,10,1,'Years it still runs','')
+      +`<label class="fs tg"><input type="checkbox" id="fReal"><span>🪙 In today's money<small>Takes out 6% inflation a year</small></span></label><button class="fs" id="fReset" style="cursor:pointer;font:inherit;font-size:13px">↺ Reset assumptions</button>`;
+    $('#fCtl').dataset.built=1;
+    const map={fIg:'ig',fEg:'eg',fRet:'ret',fHome:'home',fPers:'pers'};
+    Object.entries(map).forEach(([id,k])=>{ $('#'+id).oninput=e=>{ PS.data.fut=Object.assign({},FDEF,PS.data.fut||{},{[k]:+e.target.value}); renderFuture(); }; $('#'+id).onchange=()=>PS.save(); });
+    $('#fReal').onchange=e=>{ PS.data.fut=Object.assign({},FDEF,PS.data.fut||{},{real:e.target.checked}); PS.save(); renderFuture(); };
+    $('#fReset').onclick=()=>{ delete PS.data.fut; PS.save(); renderFuture(); }; }
+  const setV=(id,v,suf)=>{ $('#'+id).value=v; $('#'+id+'V').textContent=v+suf; };
+  setV('fIg',F.ig,'%'); setV('fEg',F.eg,'%'); setV('fRet',F.ret,'%'); setV('fHome',F.home,F.home==1?' yr':' yrs'); setV('fPers',F.pers,F.pers==1?' yr':' yrs'); $('#fReal').checked=!!F.real;
+  // milestones
+  const at=n=>Y[n]; const cols=['linear-gradient(135deg,#5b3fd6,#8e5bd9)','linear-gradient(135deg,#257de0,#14a37f)','linear-gradient(135deg,#e0407b,#f47230)'];
+  const emo=v=>v>=1e8?'🏰':v>=5e7?'🏡':v>=1e7?'💎':v>=0?'🌱':'⛰️';
+  $('#fMiles').innerHTML=[10,15,20].map((n,i)=>{ const y=at(n); const sr=y.inc?Math.round(y.sur/y.inc*100):0;
+    return `<div class="mile" style="background:${cols[i]};animation-delay:${i*90}ms"><span class="em">${emo(y[R('nw')])}</span><div class="yr">In ${n} years · ${fyLab(y.fy)}</div><div class="big">${cr(y[R('nw')])}</div><div class="lbl">Net worth${F.real?" in today's money":''}</div>
+      <div class="rows"><span>💰 Income that year</span><b>${cr(y[R('inc')])}</b><span>💸 Spending that year</span><b>${cr(y[R('exp')])}</b><span>🐷 Left over</span><b>${cr(y[R('sur')])}</b></div>
+      <span class="badge">${sr>=0?'Saving '+sr+'% of income':'Short by '+Math.abs(sr)+'% of income'}</span></div>`; }).join('');
+  // insights
+  const firstPos=Y.find(y=>y.n>0&&y.sur>0), debtFree=Y.find(y=>y.n>0&&y.debt<=1), crore=Y.find(y=>y.n>0&&y[R('nw')]>=1e7), nwPos=Y.find(y=>y.n>0&&y.nw>=0);
+  const y1=Y[1], y20=Y[20]; const ins=[];
+  ins.push(`📈 At ${F.ig}% a year, your income goes from ${cr(Y[0].inc)} this year to ${cr(y20.inc)} in ${fyLab(y20.fy)}.`);
+  if(firstPos) ins.push(`🐷 You start saving from ${fyLab(firstPos.fy)}${firstPos.n===1?', the very next year':''}: about ${cr(firstPos.sur)} left over that year.`); else ins.push('⚠️ With these settings spending stays above income every year. Try lowering living-cost growth.');
+  if(debtFree) ins.push(`🏁 Your current loans are all paid off by the end of ${fyLab(debtFree.fy)}. That frees up about ${cr(M.LS.reduce((a,r)=>a+r.emi,0))} a month in EMIs.`);
+  if(nwPos) ins.push(`🌱 Your net worth turns positive in ${fyLab(nwPos.fy)}.`);
+  if(crore) ins.push(`💎 You cross ₹1 crore net worth in ${fyLab(crore.fy)}, ${crore.n} years from now.`);
+  ins.push(`🛒 Living costs grow from ${cr(M.livMonth)} a month today to ${cr(y20.liv/12)} a month in 20 years at ${F.eg}% a year.`);
+  if(F.home>0) ins.push(`🏡 The family home-loan EMI (${cr(M.homeE)} a month) is in the plan for ${F.home} more years.`);
+  const gap=F.ig-F.eg; ins.push(gap>0?`🚀 Income grows ${gap}% a year faster than living costs. That gap is what builds your wealth.`:`🧯 Living costs grow as fast as income, so savings won't build up. Keep spending growth below ${F.ig}%.`);
+  let k=0; const show=()=>{ $('#fTick').innerHTML=`<span>${esc(ins[k])}</span>`; $('#fDots').querySelectorAll('i').forEach((d,j)=>d.classList.toggle('on',j===k)); };
+  $('#fDots').innerHTML=ins.map((_,j)=>`<i data-j="${j}"></i>`).join(''); $('#fDots').querySelectorAll('i').forEach(d=>d.onclick=()=>{ k=+d.dataset.j; show(); });
+  clearInterval(fTickT); show(); fTickT=setInterval(()=>{ if(document.hidden||$('[data-panel=future]').classList.contains('hide')) return; k=(k+1)%ins.length; show(); },5000);
+  // chart 1: stacked expense bars + income line
+  const el=$('#fChart'); const W=Math.max(320,el.clientWidth||700), H=W<520?240:300, P={l:56,r:10,t:14,b:30};
+  const mx=Math.max(1,...Y.map(y=>Math.max(y[R('inc')],y[R('exp')]))); const step=niceStep(mx/4), top=Math.ceil(mx/step)*step;
+  const iw=W-P.l-P.r, ih=H-P.t-P.b, gw=iw/Y.length, bw=Math.max(4,Math.min(22,gw-6)); const yy=v=>P.t+ih-(Math.max(0,v)/top)*ih;
+  let sv=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Income and expenses by year">`;
+  for(let v=0;v<=top+1;v+=step) sv+=`<line x1="${P.l}" x2="${W-P.r}" y1="${yy(v)}" y2="${yy(v)}" stroke="var(--grid)"/><text x="${P.l-6}" y="${yy(v)+4}" text-anchor="end">${cr(v)}</text>`;
+  [10,15,20].forEach(n=>{ const x=P.l+n*gw+gw/2; sv+=`<line x1="${x}" x2="${x}" y1="${P.t}" y2="${P.t+ih}" stroke="#5b3fd6" stroke-dasharray="3 3" opacity=".5"/><text x="${x}" y="${P.t+9}" text-anchor="middle" style="fill:#5b3fd6;font-weight:700">${n}y</text>`; });
+  Y.forEach((y,i)=>{ const x=P.l+i*gw+(gw-bw)/2; let base=P.t+ih; [['liv','#f47230'],['fam','#e0407b'],['loan','#5b3fd6']].forEach(([k,c],j)=>{ const h=Math.max(0,y[R(k)])/top*ih; if(h>0){ sv+=`<rect class="grow" style="animation-delay:${i*30}ms" x="${x}" y="${base-h}" width="${bw}" height="${h}" fill="${c}" ${y.base?'opacity=".55"':''} rx="${j===2||(!y[R('loan')]&&j===1)?2:0}"/>`; base-=h; } });
+    if(i%(gw<26?2:1)===0||[10,15,20].includes(i)) sv+=`<text x="${P.l+i*gw+gw/2}" y="${H-10}" text-anchor="middle">${i===0?'Now':"'"+String((y.fy+1)%100).padStart(2,'0')}</text>`; });
+  const pts=Y.map((y,i)=>`${(P.l+i*gw+gw/2).toFixed(1)},${yy(y[R('inc')]).toFixed(1)}`).join(' ');
+  sv+=`<polyline points="${pts}" fill="none" stroke="#14a37f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"><animate attributeName="stroke-dashoffset" from="100" to="0" dur="1.2s" fill="freeze"/></polyline>`;
+  Y.forEach((y,i)=>{ sv+=`<circle class="fdot" cx="${P.l+i*gw+gw/2}" cy="${yy(y[R('inc')])}" r="${[10,15,20].includes(i)?4.5:3}" fill="#14a37f" stroke="var(--surface)" stroke-width="1.5"/>`;
+    sv+=`<rect x="${P.l+i*gw}" y="${P.t}" width="${gw}" height="${ih}" fill="transparent" data-tip="${esc(`<b>${fyLab(y.fy)}${y.base?' (this year, actual + projected)':''}</b>💰 Income ${inr(y[R('inc')])}<br>🛒 Living ${inr(y[R('liv')])}<br>🏡 Family ${inr(y[R('fam')])}<br>🏦 Loans ${inr(y[R('loan')])}<br><b>${y.sur>=0?'🐷 Left over':'⚠️ Short by'} ${inr(Math.abs(y[R('sur')]))}</b>`)}"/>`; });
+  el.innerHTML=sv+'</svg>'; bindTips(el);
+  $('#fChartSub').textContent=`${F.real?"In today's money. ":''}Bars are spending, the green line is income. Where the line is above the bars, you're saving.`;
+  // chart 2: net worth area
+  const e2=$('#fNw'); const W2=Math.max(300,e2.clientWidth||500), H2=W2<520?240:300, P2={l:56,r:10,t:16,b:30};
+  const vals=Y.map(y=>y[R('nw')]); const lo=Math.min(0,...vals), hi=Math.max(1,...vals); const st2=niceStep((hi-lo)/4); const t2=Math.ceil(hi/st2)*st2, b2=Math.floor(lo/st2)*st2;
+  const iw2=W2-P2.l-P2.r, ih2=H2-P2.t-P2.b; const X=i=>P2.l+i/(Y.length-1)*iw2, Yv=v=>P2.t+(t2-v)/(t2-b2||1)*ih2;
+  let s2=`<svg viewBox="0 0 ${W2} ${H2}" role="img" aria-label="Net worth by year"><defs><linearGradient id="nwg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14a37f" stop-opacity=".45"/><stop offset="1" stop-color="#14a37f" stop-opacity=".02"/></linearGradient><clipPath id="nwc"><rect x="${P2.l}" y="${P2.t}" width="0" height="${ih2}"><animate attributeName="width" from="0" to="${iw2}" dur="1.3s" fill="freeze"/></rect></clipPath></defs>`;
+  for(let v=b2;v<=t2+1;v+=st2) s2+=`<line x1="${P2.l}" x2="${W2-P2.r}" y1="${Yv(v)}" y2="${Yv(v)}" stroke="var(--grid)" ${Math.abs(v)<1?'stroke-width="1.5" style="stroke:var(--muted)"':''}/><text x="${P2.l-6}" y="${Yv(v)+4}" text-anchor="end">${cr(v)}</text>`;
+  const line=vals.map((v,i)=>`${X(i).toFixed(1)},${Yv(v).toFixed(1)}`).join(' ');
+  s2+=`<g clip-path="url(#nwc)"><polygon points="${X(0)},${Yv(0)} ${line} ${X(Y.length-1)},${Yv(0)}" fill="url(#nwg)"/><polyline points="${line}" fill="none" stroke="#14a37f" stroke-width="3" stroke-linejoin="round"/></g>`;
+  vals.forEach((v,i)=>{ if(v<0) s2+=`<circle cx="${X(i)}" cy="${Yv(v)}" r="2.5" fill="var(--bad)"/>`; });
+  [10,15,20].forEach((n,j)=>{ const v=vals[n]; s2+=`<g style="animation:popin .4s ease ${1+j*0.15}s both"><circle cx="${X(n)}" cy="${Yv(v)}" r="6" fill="#5b3fd6" stroke="var(--surface)" stroke-width="2"/><text x="${X(n)}" y="${Yv(v)-12}" text-anchor="${n===20?'end':'middle'}" style="fill:var(--text);font-weight:700">${n}y: ${cr(v)}</text></g>`; });
+  if(crore&&![10,15,20].includes(crore.n)) s2+=`<g style="animation:popin .4s ease 1.4s both"><circle cx="${X(crore.n)}" cy="${Yv(vals[crore.n])}" r="4" fill="#e0407b" stroke="var(--surface)" stroke-width="1.5"/><text x="${X(crore.n)-6}" y="${Yv(vals[crore.n])-10}" text-anchor="end" style="fill:#e0407b;font-weight:700">💎 ₹1 Cr in ${fyLab(crore.fy)}</text></g>`;
+  Y.forEach((y,i)=>{ if(i%2===0||i===Y.length-1) s2+=`<text x="${X(i)}" y="${H2-10}" text-anchor="middle">${i===0?'Now':"'"+String((y.fy+1)%100).padStart(2,'0')}</text>`;
+    s2+=`<rect x="${X(i)-iw2/(Y.length-1)/2}" y="${P2.t}" width="${iw2/(Y.length-1)}" height="${ih2}" fill="transparent" data-tip="${esc(`<b>${fyLab(y.fy)}</b>💼 Savings ${inr(y[R('corp')])}<br>🏦 Loans left ${inr(y[R('debt')])}<br><b>Net worth ${inr(y[R('nw')])}</b>`)}"/>`; });
+  e2.innerHTML=s2+'</svg>'; bindTips(e2);
+  $('#fNwSub').textContent=`Savings (earning ${F.ret}% a year) minus what you still owe on your current loans. It starts at −${cr(M.startDebt)}, the loans and card balances left at the end of this financial year.`;
+  // table
+  $('#fTab').innerHTML=`<thead><tr><th>Year</th><th>Income</th><th>Living</th><th>Family EMIs</th><th>Loan EMIs</th><th>Total spending</th><th>Left over</th><th>Saving %</th><th>Savings</th><th>Loans left</th><th>Net worth</th></tr></thead><tbody>`+
+    Y.map((y,i)=>{ const sr=y.inc?Math.round(y.sur/y.inc*100):0; const c=v=>`<td>${cr(y[R(v)])}</td>`;
+      return `<tr class="${[10,15,20].includes(i)?'ms':''}" style="animation-delay:${i*20}ms"><td>${i===0?'This year · ':''}${fyLab(y.fy)}${i?` <span class="guess">+${i}y</span>`:''}</td>${c('inc')}${c('liv')}${c('fam')}${c('loan')}${c('exp')}<td class="${y.sur<0?'neg':'pos'}">${cr(y[R('sur')])}</td><td class="${sr<0?'neg':'pos'}">${sr}%</td>${i?c('corp'):'<td>–</td>'}${c('debt')}<td class="${y.nw<0?'neg':'pos'}"><b>${cr(y[R('nw')])}</b></td></tr>`; }).join('')+'</tbody>';
+  $('#fTabSub').textContent=`⭐ marks the 10, 15 and 20-year points. ${F.real?"Figures are in today's money (divided by 6% inflation a year).":'Figures are in future rupees, not adjusted for inflation.'} Hover the charts for details.`;
+  $('#fNotes').innerHTML=[
+    `This year (${fyLab(M.fy0)}) is your actual months plus the projections on the Overview tab, so changes you type there flow through here.`,
+    `Income: salary plus professional income for this year, ${cr(M.inc0)}, grows ${F.ig}% a year. Irregular credits such as money from family (${cr(M.otherI)} this year) are left out of future years.`,
+    `Living costs start at your current trend, ${cr(M.livMonth)} a month: rent, food, groceries, shopping, bills, travel, fun and small spends, as projected for ${mName(FYEND)}. They grow ${F.eg}% a year. Your last 8 months rose much faster than that, partly because of the move to the new flat, so that pace isn't carried forward 20 years.`,
+    `Loans: ${M.LS.map(r=>r.acct).join(', ')} run to their end dates. Cards, overdraft and pay-later balances (${cr(M.revTot)}) are cleared next year. The employer loan comes off salary, so it's already in take-home.`,
+    `Family EMIs: home loan ${cr(M.homeE)} a month for ${F.home} years and personal loan ${cr(M.persE)} a month for ${F.pers} years. They don't grow.`,
+    `Savings earn ${F.ret}% a year. If savings go below zero, the shortfall is treated as borrowing at 18%. Tax is assumed to stay in line with take-home pay.`].map(x=>`<li>${esc(x)}</li>`).join('');
+}
+
 const LEMO=(window.__DATA.__lemo||[]).map(([r,e,c])=>[new RegExp(r,'i'),e,c]);
 const MON={jan:0,feb:1,mar:2,apr:3,may:4,jun:5,jul:6,aug:7,sep:8,sept:8,oct:9,nov:10,dec:11};
 const pm=t=>{ const r=/([A-Za-z]{3,4})\w*\s+(\d{4})/.exec(String(t||'')); if(!r||MON[r[1].toLowerCase()]==null) return null; return new Date(+r[2],MON[r[1].toLowerCase()],1); };
@@ -1075,6 +1243,7 @@ function renderDetail(){
   const I=build('income',BORDER_I), E=build('expense',BORDER_E);
   const tot=R=>({vals:ms.map((_,i)=>R.reduce((a,r)=>a+r.vals[i],0)), ytd:R.reduce((a,r)=>a+r.ytd,0), pj:PROJ.map((_,i)=>R.reduce((a,r)=>a+r.pj[i].v,0)), pytd:R.reduce((a,r)=>a+r.pytd,0)});
   const TI=tot(I), TE=tot(E);
+  FYB={I,E,TI,TE};
   const amt=(v,k,b,sb,m,cls='')=>`<td class="n amt ${cls}" data-k="${k}" data-b="${esc(b)}" ${sb?`data-s="${esc(sb)}"`:''} data-m="${m}">${inr(v)}</td>`;
   const cell=(v,cls='')=>`<td class="n ${cls}">${inr(v)}</td>`;
   const head=`<thead><tr><th>Category</th>${ms.map(m=>`<th class="n">${mName(m)}</th>`).join('')}${PROJ.map(m=>`<th class="n proj">${mName(m)}<br><span class="guess">projected</span></th>`).join('')}<th class="n ytdc">Actual YTD<br><span class="guess">${mName(ms[0])}–${mName(LAST)}</span></th><th class="n ytdc">Projected YTD<br><span class="guess">${mName(FY0)}–${mName(FYEND)}</span></th></tr></thead>`;
@@ -1160,7 +1329,7 @@ document.querySelectorAll('[role=tab]').forEach(b=>b.onclick=()=>showTab(b.datas
 function greet(){ const h=new Date().getHours(); const g=h<12?'Good morning':h<17?'Good afternoon':'Good evening'; const S=DATA.plan.salary;
   const up=S? salaryFor(S.from)[0]-salaryFor(addM(S.from,-1))[0] : 0;
   $('#greet').textContent = `${g} 👋${S?` · 🎉 Salary revision in ${mName(S.from)}: take-home up ${MASK?'₹ ••••':inr(up)}`:''}`; }
-function render(){ greet(); renderOverview(); renderSpending(); renderLoans(); renderOS(); renderPlan(); renderTx(); fitTable(); }
+function render(){ greet(); renderOverview(); renderSpending(); renderFuture(); renderLoans(); renderOS(); renderPlan(); renderTx(); fitTable(); }
 // If all months don't fit beside the chart, put the chart under the table so every month shows.
 function fitTable(){ const ie=$('.grid.ie'), t=$('#detail'); if(!ie||!t||!t.offsetParent) return; const was=ie.classList.contains('stack'); ie.classList.remove('stack');
   if(t.scrollWidth>t.parentElement.clientWidth+2 && innerWidth>1100) ie.classList.add('stack');
